@@ -1,0 +1,72 @@
+{
+  "portal_url": "https://dams.dda.gov.np/manLogin/publicInfo1",
+  "completed_prefixes": 36,
+  "total_prefixes_requested": 36,
+  "raw_rows": 21621,
+  "deduplicated_rows": 21431,
+  "unique_manufacturers": 560,
+  "alias_entries": 691,
+  "category_counts": {
+    "DDA: ALLOPATHY - HUMAN": 18937,
+    "DDA: ALLOPATHY - VETERINARY": 690,
+    "DDA: AYURVEDIC": 1650,
+    "DDA: HOMEOPATHY": 146,
+    "DDA: UNANI": 8
+  },
+  "prefix_counts": {
+    "a": 2307,
+    "b": 806,
+    "c": 1823,
+    "d": 1210,
+    "e": 922,
+    "f": 812,
+    "g": 732,
+    "h": 467,
+    "i": 525,
+    "j": 96,
+    "k": 396,
+    "l": 1311,
+    "m": 1728,
+    "n": 858,
+    "o": 786,
+    "p": 1287,
+    "q": 125,
+    "r": 1001,
+    "s": 1474,
+    "t": 1329,
+    "u": 330,
+    "v": 581,
+    "w": 131,
+    "x": 111,
+    "y": 45,
+    "z": 420,
+    "0": 0,
+    "1": 2,
+    "2": 1,
+    "3": 0,
+    "4": 2,
+    "5": 0,
+    "6": 1,
+    "7": 2,
+    "8": 0,
+    "9": 0
+  },
+  "portal_messages": {
+    "0": [
+      "Search Field is empty!"
+    ],
+    "3": [
+      "No Result Found!"
+    ],
+    "5": [
+      "No Result Found!"
+    ],
+    "8": [
+      "No Result Found!"
+    ],
+    "9": [
+      "No Result Found!"
+    ]
+  },
+  "errors": {}
+}

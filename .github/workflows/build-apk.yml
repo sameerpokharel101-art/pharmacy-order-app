@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -12,11 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -42,3 +45,12 @@ jobs:
           name: pharmacy-order-router-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+
+      - name: Publish direct APK download release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk pharmacy-order-router.apk
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Pharmacy Order Router (Latest APK)" --notes "Direct Android APK download — tap pharmacy-order-router.apk on your phone to download and install (no zip extraction needed)."
+          gh release upload latest pharmacy-order-router.apk --clobber
